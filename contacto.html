@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 
@@ -25,6 +24,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
       <span>contacto@simbioticalegal.cl</span>
     </a>
+    <a class="topbar-item" href="https://www.instagram.com/simbioticalegal?jplx=bzl4ZmZkdmRqNzEz" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>@simbioticalegal</span>
+    </a>
   </div>
 </div>
 
@@ -42,7 +49,7 @@
                 <a href="index.html">Inicio</a>
                 <a href="nosotros.html">Nosotros</a>
                 <a href="servicios.html">Servicios</a>
-                <a href="areas.html">Áreas de práctica</a>
+                
                 <a href="articulos.html">Artículos</a>
                 <a href="preguntas.html">Preguntas</a>
                 <a class="nav-cta" href="contacto.html">Conversemos</a>
@@ -88,8 +95,8 @@
                                 name="name"
                                 type="text"
                                 placeholder="Tu nombre"
-                                required
                             >
+                            <small class="field-error" id="name-error" aria-live="polite"></small>
                         </div>
 
                         <div class="field">
@@ -98,31 +105,35 @@
                                 id="phone"
                                 name="phone"
                                 type="tel"
-                                placeholder="+56 9 1234 5678"
-                                required
+                                placeholder="+56912345678"
                             >
+                            <small class="field-error" id="phone-error" aria-live="polite"></small>
                         </div>
 
                         <div class="field">
-                            <label for="email">Correo electrónico</label>
+                            <label for="email">Correo electrónico *</label>
                             <input
                                 id="email"
                                 name="email"
-                                type="email"
+                                type="text"
                                 placeholder="nombre@correo.cl"
                             >
+                            <small class="field-error" id="email-error" aria-live="polite"></small>
                         </div>
 
                         <div class="field">
                             <label for="topic">Tipo de consulta *</label>
 
-                            <select id="topic" name="topic" required>
+                            <select id="topic" name="topic">
                                 <option value="">Selecciona una opción</option>
                                 <option>Derecho de familia y niñez</option>
                                 <option>Ámbito educacional</option>
                                 <option>Capacitación institucional</option>
+                                <option>Derecho civil</option>
+                                <option>Registro de marcas</option>
                                 <option>Otra consulta</option>
                             </select>
+                            <small class="field-error" id="topic-error" aria-live="polite"></small>
                         </div>
 
                         <div class="field full">
@@ -134,8 +145,16 @@
                                 id="message"
                                 name="message"
                                 placeholder="Describe el contexto general y qué necesitas resolver..."
-                                required
+                                maxlength="600"
                             ></textarea>
+                            <small class="field-error" id="message-error" aria-live="polite"></small>
+                            <small class="character-count" id="message-count">0 / 600 caracteres</small>
+                        </div>
+
+                        <!-- Campo señuelo anti-bots: debe permanecer vacío. -->
+                        <div class="bot-trap" aria-hidden="true">
+                            <label for="website">No completar este campo</label>
+                            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
                         </div>
 
                         <div class="field full">
@@ -179,7 +198,7 @@
 
                 <div>
                     <h4>ESPECIALIDADES</h4>
-                    <a href="areas.html">Derecho de familia y niñez</a>
+                    <a href="servicios.html">Derecho de familia y niñez</a>
                     <a href="servicios.html">Asesoría jurídica</a>
                     <a href="servicios.html">Capacitaciones</a>
                     <a href="articulos.html">Artículos y publicaciones</a>
@@ -195,7 +214,7 @@
                         Formulario de contacto
                     </a>
 
-                    <a href="https://wa.me/" target="_blank" rel="noopener">
+                    <a href="https://wa.me/56979646332" target="_blank" rel="noopener noreferrer">
                         WhatsApp
                     </a>
                 </div>
@@ -233,9 +252,8 @@
    rel="noopener noreferrer"
    aria-label="Contactar a Simbiótica Legal por WhatsApp"
    title="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <path fill="currentColor" d="M19.11 17.21c-.29-.14-1.72-.85-1.99-.95-.27-.1-.46-.14-.65.14-.19.29-.75.95-.92 1.14-.17.19-.34.22-.63.07-.29-.14-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.55c-.19 0-.51.07-.77.36-.27.29-1.02 1-1.02 2.43s1.05 2.82 1.19 3.01c.14.19 2.06 3.15 5 4.42.7.3 1.25.48 1.68.61.71.23 1.36.2 1.87.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
-    <path fill="currentColor" d="M16.03 3.2C8.98 3.2 3.24 8.94 3.24 15.99c0 2.25.59 4.45 1.72 6.39L3.13 28.8l6.57-1.72a12.75 12.75 0 0 0 6.32 1.66h.01c7.05 0 12.79-5.74 12.79-12.79 0-3.42-1.33-6.63-3.75-9.04a12.7 12.7 0 0 0-9.04-3.71zm0 23.37h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.39a10.58 10.58 0 0 1-1.63-5.7c0-5.84 4.75-10.59 10.6-10.59 2.83 0 5.49 1.1 7.49 3.1a10.53 10.53 0 0 1 3.1 7.5c0 5.84-4.75 10.59-10.65 10.59z"/>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
   </svg>
 </a>
 

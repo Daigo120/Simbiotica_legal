@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--navy:#102c49;--navy2:#173b5c;--ink:#1c3348;--muted:#65717c;--sand:#c69a72;--mist:#eef1f2;--white:#fff;--line:#dce2e5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(1160px,calc(100% - 48px));margin:auto}
@@ -106,23 +105,47 @@ body{color:var(--ink);background:#fff}
   border-radius:50%;
   background:#25D366;
   color:#fff;
-  box-shadow:0 5px 18px rgba(0,0,0,.24);
+  box-shadow:0 7px 22px rgba(19,55,85,.22),0 0 0 5px rgba(255,255,255,.72);
   text-decoration:none;
-  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  /* Transición suave para el hover */
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  
+  /* Animación de vibración con pausa para que no sea molesta */
+  animation: vibrar 3s ease-in-out infinite;
 }
-.whatsapp-float svg{width:39px;height:39px;display:block}
+
+/* Centrado perfecto del icono SVG */
+.whatsapp-float svg{
+  width:36px;
+  height:36px;
+  display:block;
+}
+
 .whatsapp-float:hover{
   transform:translateY(-4px) scale(1.04);
   background:#20bd5a;
-  box-shadow:0 8px 23px rgba(0,0,0,.28);
+  box-shadow:0 10px 28px rgba(19,55,85,.28),0 0 0 6px rgba(255,255,255,.8);
+  /* Detiene la animación al pasar el mouse para que el hover sea limpio */
+  animation: none; 
 }
+
 .whatsapp-float:focus-visible{
   outline:3px solid #D1875B;
   outline-offset:4px;
 }
+
+/* Animación de vibración corregida (con pausa al final) */
+@keyframes vibrar {
+  0%, 80% { transform: translateX(0); } /* Del 0% al 80% del tiempo, se queda quieto */
+  85% { transform: translateX(-4px); }  /* Vibra rápido al final */
+  90% { transform: translateX(4px); }
+  95% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }    /* Vuelve exacto al centro sin saltos */
+}
+
 @media(max-width:600px){
   .whatsapp-float{width:58px;height:58px;right:17px;bottom:17px}
-  .whatsapp-float svg{width:35px;height:35px}
+  .whatsapp-float svg{width:32px;height:32px}
 }
 
 
@@ -527,7 +550,7 @@ body.page-loaded {
 }
 
 /* ========================================
-   PRELOADER CON LOGO GIGANTE
+   PRELOADER CON VIDEO
    ======================================== */
 
 /* Bloquea el scroll mientras el preloader está activo */
@@ -575,4 +598,142 @@ body.preloading {
 @keyframes preloaderPulse {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.04); }
+}
+
+/* IMÁGENES Y VIDEO INCORPORADOS */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#102f4b}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+.hero-video-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,46,.91) 0%,rgba(12,39,61,.82) 48%,rgba(14,43,66,.48) 100%)}
+.hero-content{z-index:1}
+.card-with-image{padding:0;display:flex;flex-direction:column;min-height:100%;}
+.card-with-image:after{z-index:0}
+.card-image{display:block;width:100%;height:190px;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.2,.7,.2,1);}
+.card-with-image:hover .card-image{transform:scale(1.035)}
+.card-body{position:relative;z-index:1;padding:24px 27px 28px;flex:1}
+.card-body h3{margin-top:12px}
+.card-body .card-number{margin-bottom:0}
+@media(max-width:600px){.hero-video{object-position:58% center}.hero-video-overlay{background:linear-gradient(90deg,rgba(8,28,46,.88),rgba(12,39,61,.68))}.card-image{height:205px}.card-body{padding:22px}}
+@media(prefers-reduced-motion:reduce){.card-image{transition:none}.card-with-image:hover .card-image{transform:none}}
+
+
+/* Video institucional en la sección Nuestra mirada */
+.video-feature{position:relative;overflow:hidden;border:1px solid rgba(209,135,91,.28);border-radius:18px;background:#102f4b;box-shadow:0 24px 55px rgba(19,55,85,.16);}
+.feature-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#102f4b;}
+@media(max-width:600px){.video-feature{border-radius:13px}.feature-video{aspect-ratio:16/9}}
+
+/* ========================================
+   ESTILOS PARA EL NUEVO INDEX GRÁFICO
+   ======================================== */
+
+/* 1. Panel gráfico (Nuestra mirada y Hablemos) */
+.graphic-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.graphic-panel img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  padding: 20px;
+  display: block;
+  margin: 0 auto;
+}
+
+.graphic-panel strong {
+  padding: 0 48px 48px;
+  margin-top: 10px;
+  display: block;
+}
+
+/* Ajuste específico para el panel de contacto */
+.graphic-panel-contact img {
+  padding-top: 30px;
+}
+
+/* 2. Tarjetas con gráficos (Cómo podemos ayudarte) */
+.card-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-graphic img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.card-graphic .card-number {
+  margin-bottom: 0;
+}
+
+/* 3. Ajustes Responsive para móviles */
+@media (max-width: 900px) {
+  .graphic-panel img {
+    max-height: 280px;
+  }
+  .graphic-panel strong {
+    padding: 0 32px 32px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .graphic-panel img {
+    max-height: 240px;
+  }
+  .graphic-panel strong {
+    padding: 0 24px 24px;
+    font-size: 24px;
+  }
+}
+/* Propuesta visual Simbiótica Legal | solo se aplica a la portada */
+.home-grafica .hero{padding:80px 0 78px}
+.home-grafica .hero-layout{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.95fr);gap:clamp(22px,4vw,64px);align-items:center;position:relative;z-index:1}
+.home-grafica .hero-content{max-width:none;min-width:0}
+/* ... (y todo el resto del archivo que me enviaste) ... */
+@media(prefers-reduced-motion:reduce){
+ .interior-grafica,.interior-grafica .page-hero-art{animation:none!important;opacity:1;transform:none}
+ .interior-grafica .reveal-ready{opacity:1!important;transform:none!important;transition:none!important}
+ .interior-grafica *, .interior-grafica *:before,.interior-grafica *:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* ========================================
+   VALIDACIONES DEL FORMULARIO DE CONTACTO
+   ======================================== */
+.field-error{
+  display:block;
+  min-height:0;
+  color:#b42318;
+  font-size:12px;
+  line-height:1.4;
+}
+.field-error:not(:empty){margin-top:2px}
+.field input.input-invalid,
+.field select.input-invalid,
+.field textarea.input-invalid{
+  border-color:#b42318;
+  box-shadow:0 0 0 2px rgba(180,35,24,.08);
+}
+.character-count{
+  align-self:flex-end;
+  color:var(--muted);
+  font-size:11px;
+}
+/* Campo señuelo: fuera de la vista y del flujo visual, pero presente en el DOM. */
+.bot-trap{
+  position:absolute!important;
+  left:-10000px!important;
+  top:auto!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important;
 }

@@ -4,7 +4,7 @@ CONTENIDO
 - index.html: página de inicio.
 - nosotros.html: presentación del estudio.
 - servicios.html: servicios.
-- areas.html: áreas de práctica.
+
 - articulos.html: publicaciones.
 - preguntas.html: preguntas frecuentes.
 - contacto.html: formulario de contacto demostrativo.
